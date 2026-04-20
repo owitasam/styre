@@ -1,38 +1,16 @@
-# STYRE
+# React + Vite
 
-STYRE is a modern React + Vite storefront for a streetwear fashion brand. It showcases bold visuals, product hero content, and a shopping-first landing experience built with Tailwind-style utility classes.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## Features
+Currently, two official plugins are available:
 
-- Hero section with foreground imagery and brand messaging
-- Responsive layout for desktop and mobile
-- Styled product cards and shop call-to-action
-- Built with Vite for fast development and build times
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Development
+## React Compiler
 
-1. Install dependencies
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-```bash
-npm install
-```
+## Expanding the ESLint configuration
 
-1. Start the development server
-
-```bash
-npm run dev
-```
-
-1. Open the app in your browser at the local URL shown in the terminal
-
-## Build
-
-```bash
-npm run build
-```
-
-## Notes
-
-- The project uses `src/assets` for images and hero visuals
-- `src/Hero.jsx` contains the main landing section content
-- Update the brand text in `src/Hero.jsx` to match your storefront tone
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
