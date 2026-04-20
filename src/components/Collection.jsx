@@ -2,8 +2,8 @@ import React from 'react'
 
 const Collection = () => {
   return (
-    <div>
-      <h1>COLLECTIONS</h1>
+    <div className='bg-bg-tertiary'>
+      <h1 className='pt-2 text-4xl text-text-primary text-center'>COLLECTIONS</h1>
       
     </div>
   )

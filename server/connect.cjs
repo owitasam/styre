@@ -1,23 +1,40 @@
-const {MongoClient} = require('mongodb');
-require('dotenv').config({path: './server/config.env'});
+// server.js
+const fs = require("fs");
+const path = require("path");
+const dotenv = require("dotenv");
 
-async function main() {
-  
-    const Db = process.env.ATLAS_URI;
-    const client = new MongoClient(Db);
+const envPath = path.resolve(__dirname, ".env");
+const rootEnvPath = path.resolve(__dirname, "../.env");
+const loadedEnvPath = fs.existsSync(envPath) ? envPath : rootEnvPath;
 
-    try {
-        await client.connect();
-        const collection = await client.db("syreCollection").collection();
-        collection.forEach((collection) => console.log(collection.s.namespace.collection));
-    } catch(e) {
-        console.error(e);
-    } finally {
-        await client.close();
-    }
+dotenv.config({ path: loadedEnvPath });
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
 
-    
-    
-  };
+const app = express();
+app.use(cors());
+app.use(express.json());
 
-  main()
+const mongoUri = process.env.MONGO_URI;
+if (!mongoUri) {
+  console.error("Error: MONGO_URI is not defined in your .env file.");
+  console.error(
+    "Create a .env file in the server folder with: MONGO_URI='your-mongodb-connection-string'",
+  );
+  process.exit(1);
+}
+
+mongoose
+  .connect(mongoUri)
+  .then(() => console.log("✅ MongoDB connected"))
+  .catch((err) => {
+    console.error("MongoDB connection error:", err.message || err);
+    process.exit(1);
+  });
+
+app.get("/", (req, res) => {
+  res.send("API working");
+});
+
+app.listen(process.env.PORT, () => console.log("Server running"));
