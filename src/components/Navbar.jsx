@@ -1,35 +1,86 @@
-import React from 'react'
+import React, { useState } from "react";
 import { FaOpencart } from "react-icons/fa";
 import { IoMdSearch, IoMdPerson } from "react-icons/io";
 
-
 const Navbar = () => {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const navItems = [
-    { name: 'Home', link: '#' },
-    { name: 'Shop', link: '/Shop' },
-    { name: 'About', link: '/About' },
-    { name: 'Contact', link: '/Contact' },
+    { name: "Home", link: "#" },
+    { name: "Shop", link: "/Shop" },
+    { name: "About", link: "/About" },
+    { name: "Contact", link: "/Contact" },
   ];
-  
-  return (
-    <div className=' flex justify-around mx-auto bg-bg-primary w-full text-white p-2 items-center h-16 md:h-18 shadow' >
-        <div><a href="#"><img src="/logoSM.png" alt="STYRE Logo"  className='w-16'/></a>
-        </div>
-        <div className='md:flex gap-3 text-md font-light hidden font-Montserrat'>
-          {navItems.map((item, index) => (
-            <a key={index} href={item.link} className='hover:text-gray-400 transition duration-300'>
-              {item.name}
-            </a>
-          ))}
-        </div>
-        <div className='hidden md:flex gap-5 text-2xl'>
-          <button><FaOpencart /></button>
-          <button><IoMdSearch /></button>
-          <button><IoMdPerson /></button>
-        </div>
-    </div>
-  )
-}
 
-export default Navbar
+  const handleSearch = (e) => {
+    e.preventDefault();
+    console.log("Searching for:", searchQuery);
+    setSearchQuery("");
+  };
+
+  return (
+    <div className=" flex justify-around mx-auto bg-bg-primary w-full text-white p-2 items-center h-16 md:h-18 shadow">
+      <div>
+        <a href="#">
+          <img src="/logoSM.png" alt="STYRE Logo" className="w-16" />
+        </a>
+      </div>
+      <div className="md:flex gap-3 text-md font-light hidden font-Montserrat">
+        {navItems.map((item, index) => (
+          <a
+            key={index}
+            href={item.link}
+            className="hover:text-text-muted transition duration-300"
+          >
+            {item.name}
+          </a>
+        ))}
+      </div>
+      <div className="hidden md:flex gap-5 text-2xl items-center">
+        {searchOpen ? (
+          <form onSubmit={handleSearch} className="flex items-center">
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search..."
+              className="px-3 py-1 rounded text-text-primary text-sm w-40 focus:outline-none"
+              autoFocus
+            />
+            <button
+              type="submit"
+              className="ml-2 hover:text-text-muted transition duration-300"
+            >
+              <IoMdSearch />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(false)}
+              className="ml-2 hover:text-text-muted transition duration-300"
+            >
+              ✕
+            </button>
+          </form>
+        ) : (
+          <>
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="cursor-pointer hover:text-text-muted transition duration-300"
+            >
+              <IoMdSearch />
+            </button>
+            <button className="cursor-pointer hover:text-text-muted transition duration-300">
+              <FaOpencart />
+            </button>
+            <button className="cursor-pointer hover:text-text-muted transition duration-300">
+              <IoMdPerson />
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Navbar;
