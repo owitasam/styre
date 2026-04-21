@@ -1,7 +1,6 @@
-import React from 'react'
-import Navbar from './components/Navbar'
-import Hero from './Hero'
-import Collection from './components/Collection'
+import Navbar from "./components/Navbar";
+import Hero from "./Hero";
+import Collection from "./components/Collection";
 
 const App = () => {
   return (
@@ -9,8 +8,8 @@ const App = () => {
       <Navbar />
       <Hero />
       <Collection />
-      </div>
-  )
-}
+    </div>
+  );
+};
 
-export default App
+export default App;

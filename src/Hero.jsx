@@ -1,9 +1,9 @@
-import React from "react";
+import logo from "./assets/logo.png";
 import bgChar from "./assets/heroImgC.png";
+import foreground from "./assets/foreground.png";
 import heroImg1 from "./assets/heroImg1.png";
 import heroImg2 from "./assets/heroImg2.png";
 import heroImg3 from "./assets/heroImg3.png";
-import foreground from "./assets/foregroumd.png";
 
 const Hero = () => {
   return (
@@ -11,7 +11,7 @@ const Hero = () => {
       {/* Bottom Layer */}
       <div className="absolute inset-0 bg-text-muted z-0">
         <img
-          src="/src/assets/logo.png"
+          src={logo}
           alt="STYRE Logo"
           className="items-center justify-center mx-auto w-120"
         />
