@@ -12,23 +12,6 @@ dist
 dist-ssr
 *.local
 .env
-.env.*.local
-!.env.example
-!.env.test
-coverage
-.nyc_output
-*.tsbuildinfo
-*.tgz
-.cache
-.parcel-cache
-.next
-.nuxt
-out
-build
-public/build
-.cache-loader
-*.tsbuildinfo
-*.log
 
 # Editor directories and files
 .vscode/*
