@@ -1,16 +1,18 @@
 import React, { useState } from "react";
 import { FaOpencart } from "react-icons/fa";
 import { IoMdSearch, IoMdPerson } from "react-icons/io";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   const navItems = [
-    { name: "Home", link: "#" },
-    { name: "Shop", link: "/Shop" },
-    { name: "About", link: "/About" },
-    { name: "Contact", link: "/Contact" },
+    { name: "Home", link: "/" },
+    { name: "Shop", link: "/" },
+    { name: "About", link: "/" },
+    { name: "Contact", link: "/" },
+    { name: "Admin", link: "/admin" },
   ];
 
   const handleSearch = (e) => {
@@ -28,13 +30,13 @@ const Navbar = () => {
       </div>
       <div className="md:flex gap-3 text-md font-light hidden font-Montserrat">
         {navItems.map((item, index) => (
-          <a
+          <Link
             key={index}
-            href={item.link}
+            to={item.link}
             className="hover:text-text-muted transition duration-300"
           >
             {item.name}
-          </a>
+          </Link>
         ))}
       </div>
       <div className="hidden md:flex gap-5 text-2xl items-center">
