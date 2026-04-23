@@ -22,7 +22,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className=" flex justify-around mx-auto bg-bg-primary w-full text-white p-2 items-center h-16 md:h-18 shadow">
+    <div className="sticky top-0 z-50 flex justify-around mx-auto bg-bg-primary w-full text-white p-2 items-center h-16 md:h-18 shadow">
       <div>
         <a href="#">
           <img src="/logoSM.png" alt="STYRE Logo" className="w-16" />
