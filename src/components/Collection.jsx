@@ -55,7 +55,11 @@ const Collection = () => {
                 </p>
                 <div>
                   <p className="text-gray-400 font-light text-md">{product.category}</p>
-                  <p className="text-gray-400 font-light text-md">{product.sizes} </p>
+                  <p className="text-gray-400 font-light text-md">
+                    {product.description.length > 100
+                      ? product.description.substring(0, 100) + "..."
+                      : product.description}
+                  </p>
                   <p className="text-bg-tertiary font-light">
                     {product.inStock ? "In Stock" : "Out of Stock"}
                   </p>

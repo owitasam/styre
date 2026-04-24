@@ -13,12 +13,12 @@ const Hero = () => {
         <img
           src={logo}
           alt="STYRE Logo"
-          className="items-center justify-center mx-auto w-120"
+          className="items-center justify-center mx-auto w-100 lg:w-120"
         />
         <img
           src={bgChar}
           alt="Background Character"
-          className="absolute bottom-0 left-90 h-[70%] object-cover"
+          className="absolute bottom-0 left-0 lg:left-90 h-[70%] object-cover "
         />
       </div>
 
@@ -39,28 +39,28 @@ const Hero = () => {
         style={{ backgroundImage: `url(${foreground})` }}
       >
         <div className="relative z-30 flex gap-10 items-center justify-around bottom-10 h-full px-10 ">
-          <div className="absolute bottom-6 left-70  ">
-            <p className="bottom-5 text-lg text-text-primary text-left leading-relaxed font-Montserrat ">
+          <div className="absolute bottom-6 lg:left-70  ">
+            <p className="bottom-5 text-lg text-text-primary text-left leading-relaxed font-Montserrat pl-2 md:text-xl lg:text-2xl">
               Discover modern streetwear designed for bold, confident style.{" "}
               <br /> Shop curated pieces that elevate every look with fresh
               color and premium quality.
             </p>
           </div>
-          <div className="absolute bottom-6 right-50 flex gap-4 z-30 mt-8">
+          <div className="hidden absolute md:bottom-40  lg:bottom-5  lg:right-50 md:right-5 md:flex lg:gap-4 md:gap-2 z-30 mt-8">
             <img
               src={heroImg1}
               alt="Hero Image 1"
-              className="w-40 object-cover rounded-xl shadow-lg"
+              className="lg:w-40 md:w-25 object-cover rounded-xl shadow-lg"
             />
             <img
               src={heroImg2}
               alt="Hero Image 2"
-              className="w-40 object-cover rounded-xl shadow-lg"
+              className="lg:w-40 md:w-25 object-cover rounded-xl shadow-lg"
             />
             <img
               src={heroImg3}
               alt="Hero Image 3"
-              className="w-40 object-cover rounded-xl shadow-lg"
+              className="lg:w-40 md:w-25 object-cover rounded-xl shadow-lg"
             />
           </div>
         </div>

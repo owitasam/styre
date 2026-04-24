@@ -9,7 +9,7 @@ const Navbar = () => {
 
   const navItems = [
     { name: "Home", link: "/" },
-    { name: "Shop", link: "/" },
+    { name: "Shop", link: "/shop" },
     { name: "About", link: "/" },
     { name: "Contact", link: "/" },
     { name: "Admin", link: "/admin" },
