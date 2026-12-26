@@ -24,7 +24,7 @@ const Footer = () => {
         <div>
           {/* Navigation */}
           <div className="flex flex-col items-center justify-center">
-            <h5 className="flex font-bol font-Lato mx-auto mb-1">PAGES</h5>
+            <h5 className="flex font-semibold mx-auto mb-1">PAGES</h5>
 
             <div className="flex gap-2 text-md font-light font-lato pt-0.5 text-sm items-center justify-center">
               {navItems.map((item, index) => (

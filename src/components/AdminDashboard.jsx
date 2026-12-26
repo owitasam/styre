@@ -24,8 +24,12 @@ const AdminDashboard = () => {
 
     const reader = new FileReader();
     reader.onloadend = () => {
-      setProductData({ ...productData, images: [reader.result] });
+      setProductData((currentData) => ({
+        ...currentData,
+        images: [reader.result],
+      }));
     };
+    reader.onerror = () => setError("Unable to read the selected image.");
     reader.readAsDataURL(file);
   };
 
@@ -77,21 +81,25 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="bg-bg-secondary px-10 py-10">
-      <h2 className="text-3xl text-text-primary font-semibold mb-6">
-        Admin Dashboard
-      </h2>
+    <main className="min-h-[70vh] bg-bg-secondary px-5 py-12 text-white sm:px-8">
+      <div className="mx-auto max-w-3xl">
+        <p className="mb-2 text-xs font-bold uppercase tracking-[0.3em] text-accent">
+          Store management
+        </p>
+        <h1 className="mb-8 font-adineu text-4xl uppercase sm:text-5xl">
+          Admin dashboard
+        </h1>
       {error && (
-        <div className="mb-4 rounded border border-red-500 bg-red-500/10 px-4 py-3 text-red-500">
+        <div role="alert" className="mb-4 rounded border border-red-500 bg-red-500/10 px-4 py-3 text-red-300">
           {error}
         </div>
       )}
       {feedback && (
-        <div className="mb-4 rounded border border-green-500 bg-green-500/10 px-4 py-3 text-green-500">
+        <div role="status" className="mb-4 rounded border border-green-500 bg-green-500/10 px-4 py-3 text-green-300">
           {feedback}
         </div>
       )}
-      <form onSubmit={handleSubmit} className="grid gap-4 max-w-3xl mx-auto">
+      <form onSubmit={handleSubmit} className="grid gap-4 rounded-xl border border-border bg-bg-primary p-5 sm:p-8">
         <input
           type="text"
           name="name"
@@ -100,7 +108,7 @@ const AdminDashboard = () => {
             setProductData({ ...productData, name: e.target.value })
           }
           placeholder="Product Name"
-          className="w-full rounded border border-gray-700 bg-bg-primary px-4 py-3 text-text-primary focus:outline-none"
+          className="w-full rounded border border-border bg-bg-secondary px-4 py-3 text-white focus:border-accent focus:outline-none"
           required
         />
         <input
@@ -111,7 +119,7 @@ const AdminDashboard = () => {
             setProductData({ ...productData, category: e.target.value })
           }
           placeholder="Category"
-          className="w-full rounded border border-gray-700 bg-bg-primary px-4 py-3 text-text-primary focus:outline-none"
+          className="w-full rounded border border-border bg-bg-secondary px-4 py-3 text-white focus:border-accent focus:outline-none"
           required
         />
         <input
@@ -122,7 +130,7 @@ const AdminDashboard = () => {
             setProductData({ ...productData, price: e.target.value })
           }
           placeholder="Price"
-          className="w-full rounded border border-gray-700 bg-bg-primary px-4 py-3 text-text-primary focus:outline-none"
+          className="w-full rounded border border-border bg-bg-secondary px-4 py-3 text-white focus:border-accent focus:outline-none"
           required
         />
         <textarea
@@ -133,7 +141,7 @@ const AdminDashboard = () => {
           }
           placeholder="Product Description"
           rows="4"
-          className="w-full rounded border border-gray-700 bg-bg-primary px-4 py-3 text-text-primary focus:outline-none"
+          className="w-full rounded border border-border bg-bg-secondary px-4 py-3 text-white focus:border-accent focus:outline-none"
         />
         <input
           type="text"
@@ -143,7 +151,7 @@ const AdminDashboard = () => {
             setProductData({ ...productData, sizes: e.target.value })
           }
           placeholder="Sizes (comma-separated)"
-          className="w-full rounded border border-gray-700 bg-bg-primary px-4 py-3 text-text-primary focus:outline-none"
+          className="w-full rounded border border-border bg-bg-secondary px-4 py-3 text-white focus:border-accent focus:outline-none"
         />
         <input
           type="text"
@@ -155,13 +163,13 @@ const AdminDashboard = () => {
           placeholder="Colors (comma-separated)"
           className="w-full rounded border border-gray-700 bg-bg-primary px-4 py-3 text-text-primary focus:outline-none"
         />
-        <div className="grid gap-2 rounded border border-gray-700 bg-bg-primary px-4 py-3 text-text-primary">
+        <div className="grid gap-2 rounded border border-border bg-bg-secondary px-4 py-3 text-white">
           <label className="text-text-primary">Upload product image</label>
           <input
             type="file"
             accept="image/*"
             onChange={handleFileChange}
-            className="w-full text-text-primary"
+            className="w-full text-sm text-text-secondary file:mr-4 file:rounded file:border-0 file:bg-bg-tertiary file:px-4 file:py-2 file:text-white"
           />
           {productData.images?.[0] && (
             <img
@@ -193,12 +201,13 @@ const AdminDashboard = () => {
         </label>
         <button
           type="submit"
-          className="w-full rounded bg-accent px-4 py-3 text-white font-semibold hover:bg-accent-hover transition"
+          className="w-full rounded bg-accent px-4 py-3 font-semibold text-white transition hover:bg-accent-hover"
         >
           Upload Product
         </button>
       </form>
-    </div>
+      </div>
+    </main>
   );
 };
 

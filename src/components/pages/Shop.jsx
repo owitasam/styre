@@ -1,13 +1,5 @@
-import React from 'react'
-import Collection from '../Collection.jsx'
+import Collection from "../Collection.jsx";
 
+const Shop = () => <Collection title="Shop all" />;
 
-const Shop = () => {
-  return (
-    <div>
-      <Collection />
-    </div>
-  )
-}
-
-export default Shop
+export default Shop;
